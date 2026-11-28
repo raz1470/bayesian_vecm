@@ -253,6 +253,8 @@ def score(data, base, fit_exog, kwargs, arm, seed, tags, info) -> list[dict]:
     quantities = {
         "lift_permanent": (path[-1] * level_true, irf[:, -1] * level_fit),
         "lift_week4": (path[4] * level_true, irf[:, 4] * level_fit),
+        "return_1y": (path[:52].sum() * level_true, irf[:, :52].sum(axis=1) * level_fit),
+        "return_5y": (path[:260].sum() * level_true, irf[:, :260].sum(axis=1) * level_fit),
         "alpha_sales": (truth.alpha[0, 0], alpha),
         "sigma_sales": (np.sqrt(truth.sigma[0, 0]), sigma),
     }

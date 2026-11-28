@@ -50,7 +50,7 @@ NAV = {
 # Section that opens each part -> (part label, part title)
 PARTS = {
     "2": ("Part 1", "The VECM"),
-    "8": ("Part 2", "Using it on a real brand"),
+    "8": ("Part 2", "A simulation study of real-world conditions"),
 }
 
 

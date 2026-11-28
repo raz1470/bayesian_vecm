@@ -31,7 +31,8 @@ One-step and reference arms:
 
 Scored as in ``tools/ucm_base_check.py``. MMM bases are cached in
 ``tools/mmm_trend_check_bases/`` so a restart does not refit. Results go to
-``tools/mmm_trend_check_results.csv``. Needs ``pymc-marketing`` (not a
+``tools/base_sales_returns_results.csv``. ``tools/mmm_trend_check_results.csv``
+holds the earlier run, scored without the 1-year and 5-year returns. Needs ``pymc-marketing`` (not a
 package dependency); tested with 1.3.0.
 
     uv run --with pymc-marketing python tools/mmm_trend_check.py
@@ -64,7 +65,7 @@ LENGTHSCALES = (26, 78, 156)
 CHANNELS = ["paid_search", "paid_social", "brand_spend"]
 MMM_SAMPLING = {"chains": 2, "draws": 500, "tune": 500, "target_accept": 0.9}
 HERE = Path(__file__).parent
-RESULTS = HERE / "mmm_trend_check_results.csv"
+RESULTS = HERE / "base_sales_returns_results.csv"
 CACHE = HERE / "mmm_trend_check_bases"
 
 
